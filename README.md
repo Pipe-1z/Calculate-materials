@@ -1,6 +1,12 @@
 # Wolf Quote System - Sistema de Cotización Industrial
 
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/Pipe-1z/Calculate-materials)
+
 Aplicación web construida con **Astro** y **React**, siguiendo principios **SOLID** y utilizando un patrón **Event Bus** para comunicación desacoplada entre componentes.
+
+## 📦 Repositorio
+
+- **GitHub**: [https://github.com/Pipe-1z/Calculate-materials](https://github.com/Pipe-1z/Calculate-materials)
 
 ## 🏗️ Arquitectura
 

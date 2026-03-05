@@ -1,0 +1,64 @@
+---
+/**
+ * Página principal del sistema de cotización
+ * Usa servicios y EventBus siguiendo principios SOLID
+ */
+
+import Layout from '../layouts/Layout.astro';
+import QuoteConfiguration from '../components/react/QuoteConfiguration';
+import BillOfMaterials from '../components/react/BillOfMaterials';
+import ActionButtons from '../components/react/ActionButtons';
+import Header from '../components/Header.astro';
+import MaterialStatus from '../components/MaterialStatus.astro';
+import { quoteService } from '../services/QuoteService';
+import type { QuoteConfiguration as QuoteConfigType } from '../types/index';
+
+// Configuración inicial
+const initialConfiguration: QuoteConfigType = {
+  workType: 'Aluminum Window Frame',
+  width: 2.5,
+  height: 1.8,
+  quantity: 12,
+  specifications: {
+    heavyDutyLock: true,
+    reinforcedGlass: true,
+    powderCoating: false
+  }
+};
+
+// Crear cotización inicial para pasar como props iniciales
+const initialQuote = quoteService.createQuote(initialConfiguration);
+---
+
+<Layout title="Wolf Quote System Dashboard">
+  <div class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+    <Header />
+    
+    <main class="flex-1 p-4 md:p-6 lg:p-8 w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Panel: Configuration -->
+      <section class="lg:col-span-4 flex flex-col gap-6">
+        <QuoteConfiguration 
+          client:load
+          initialConfiguration={initialConfiguration}
+          quoteId={initialQuote.id}
+        />
+        <MaterialStatus />
+      </section>
+
+      <!-- Right Panel: Bill of Materials & Totals -->
+      <section class="lg:col-span-8 flex flex-col h-full gap-6">
+        <BillOfMaterials 
+          client:load
+          initialMaterials={initialQuote.materials}
+          initialTotals={initialQuote.totals}
+          quoteId={initialQuote.id}
+        />
+        <ActionButtons 
+          client:load
+          quote={initialQuote}
+        />
+      </section>
+    </main>
+  </div>
+</Layout>
+

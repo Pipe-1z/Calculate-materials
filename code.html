@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wolf Quote System Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#256af4",
+                        "accent-orange": "#f97316",
+                        "background-light": "#f5f6f8",
+                        "background-dark": "#101622",
+                        "card-dark": "#182234",
+                        "input-bg": "#1e293b",
+                        "border-dark": "#314368",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dark industrial feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #101622; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #314368; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #256af4; 
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="w-full border-b border-border-dark bg-card-dark z-20 sticky top-0">
+<div class="px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-white">Wolf Quote System</h1>
+<div class="text-xs text-slate-400 font-medium tracking-wide uppercase">Industrial Estimation Suite</div>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary font-medium text-sm border-b-2 border-primary py-1" href="#">Dashboard</a>
+<a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">History</a>
+<a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">Material Prices</a>
+<a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 size-2 bg-accent-orange rounded-full"></span>
+</button>
+<div class="h-10 w-10 rounded-full bg-slate-700 bg-cover bg-center border-2 border-border-dark" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChb-fbZiBNoP2IzXf_nHd_abu_jSuc5O4R0WQMCfHMxGz3T5NBNA56VBehYVkZOn2UEfsdof62I19aWfqVcZCZKFRCtwN9P0b1mxP1C7XiTag1_NqOAeHICydhNpRolet-upwAOIxtN16BGJRQ4AVt1gVlcPCkaST1kfTPZKLDMIHhdLueu2HlmS7poT3dSgrVXnnPCcQrqosktC6TApls-ZLnQ0aylABq2_ybBp_DcmRkwANPsb9NjEWA01KpWBhKHCS8QEc_qd4');"></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-6 lg:p-8 w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Panel: Configuration -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-card-dark rounded-xl border border-border-dark p-6 shadow-xl shadow-black/20">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                        Configuration
+                    </h2>
+<span class="text-xs font-mono bg-slate-800 text-slate-400 px-2 py-1 rounded">ID: #WQ-2023-884</span>
+</div>
+<form class="space-y-6">
+<!-- Work Type -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Work Type</label>
+<div class="relative">
+<select class="w-full bg-input-bg border border-border-dark text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 pr-10 appearance-none">
+<option>Aluminum Window Frame</option>
+<option>Steel Security Gate</option>
+<option>Tempered Glass Door</option>
+<option>Industrial Handrail</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-slate-400">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Dimensions Grid -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Width (m)</label>
+<div class="relative">
+<input class="w-full bg-input-bg border border-border-dark text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 pl-10" placeholder="0.00" step="0.1" type="number" value="2.5"/>
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-lg">straighten</span>
+</div>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Height (m)</label>
+<div class="relative">
+<input class="w-full bg-input-bg border border-border-dark text-white text-sm rounded-lg focus:ring-primary focus:border-primary block p-3 pl-10" placeholder="0.00" step="0.1" type="number" value="1.8"/>
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-lg">height</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quantity -->
+<div class="space-y-2">
+<label class="block text-sm font-medium text-slate-300">Quantity</label>
+<div class="flex items-center">
+<button class="w-12 h-12 bg-slate-800 border border-border-dark rounded-l-lg hover:bg-slate-700 text-white flex items-center justify-center" type="button">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<input class="flex-1 h-12 bg-input-bg border-y border-border-dark text-center text-white text-lg font-bold focus:ring-primary focus:border-primary" placeholder="0" type="number" value="12"/>
+<button class="w-12 h-12 bg-slate-800 border border-border-dark rounded-r-lg hover:bg-slate-700 text-white flex items-center justify-center" type="button">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+</div>
+<div class="h-px bg-border-dark w-full my-4"></div>
+<!-- Specifications -->
+<div class="space-y-4">
+<h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Specifications</h3>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 mt-0.5 rounded border-slate-600 bg-slate-700 text-primary focus:ring-offset-slate-900 focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<p class="text-white font-medium group-hover:text-primary transition-colors">Heavy Duty Lock Mechanism</p>
+<p class="text-xs text-slate-500">Adds industrial grade deadlock (+ $120.00)</p>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input checked="" class="w-5 h-5 mt-0.5 rounded border-slate-600 bg-slate-700 text-primary focus:ring-offset-slate-900 focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<p class="text-white font-medium group-hover:text-primary transition-colors">6mm Reinforced Glass</p>
+<p class="text-xs text-slate-500">Double thickness for safety (+ $45/sqm)</p>
+</div>
+</label>
+<label class="flex items-start gap-3 cursor-pointer group">
+<input class="w-5 h-5 mt-0.5 rounded border-slate-600 bg-slate-700 text-primary focus:ring-offset-slate-900 focus:ring-primary" type="checkbox"/>
+<div class="flex-1">
+<p class="text-white font-medium group-hover:text-primary transition-colors">Powder Coating Finish</p>
+<p class="text-xs text-slate-500">Matte Black industrial finish (+ $200.00)</p>
+</div>
+</label>
+</div>
+<button class="w-full mt-4 bg-primary hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-all shadow-lg shadow-primary/20" type="button">
+<span class="material-symbols-outlined">calculate</span>
+                        Recalculate Estimate
+                    </button>
+</form>
+</div>
+<!-- Mini Widget: Material Status -->
+<div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl p-5 border border-border-dark flex items-center justify-between">
+<div>
+<p class="text-xs text-slate-400 font-medium uppercase">Current Stock Status</p>
+<p class="text-white font-bold text-lg mt-1">Sufficient</p>
+</div>
+<div class="size-10 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+</div>
+</section>
+<!-- Right Panel: Bill of Materials & Totals -->
+<section class="lg:col-span-8 flex flex-col h-full gap-6">
+<!-- BOM Table Card -->
+<div class="bg-card-dark rounded-xl border border-border-dark flex flex-col flex-1 overflow-hidden shadow-xl shadow-black/20">
+<div class="p-6 border-b border-border-dark flex flex-wrap items-center justify-between gap-4">
+<h2 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-orange">receipt_long</span>
+                        Bill of Materials
+                    </h2>
+<div class="flex gap-2">
+<button class="text-slate-400 hover:text-white p-2 rounded hover:bg-slate-800 transition-colors" title="Print View">
+<span class="material-symbols-outlined">print</span>
+</button>
+<button class="text-slate-400 hover:text-white p-2 rounded hover:bg-slate-800 transition-colors" title="Export CSV">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-800 sticky top-0 z-10">
+<tr>
+<th class="p-4 text-xs font-semibold tracking-wide text-slate-400 uppercase border-b border-border-dark">Item Description</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-slate-400 uppercase border-b border-border-dark text-center">Qty</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-slate-400 uppercase border-b border-border-dark text-right">Unit Price</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-slate-400 uppercase border-b border-border-dark text-right">Subtotal</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-dark text-sm">
+<tr class="hover:bg-slate-800/50 transition-colors group">
+<td class="p-4">
+<div class="font-medium text-white">Aluminum Extrusion Profile 40x40</div>
+<div class="text-xs text-slate-500">Alloy 6063-T5</div>
+</td>
+<td class="p-4 text-center text-slate-300">48m</td>
+<td class="p-4 text-right text-slate-300 font-mono">$12.50</td>
+<td class="p-4 text-right text-white font-mono font-medium">$600.00</td>
+</tr>
+<tr class="hover:bg-slate-800/50 transition-colors group">
+<td class="p-4">
+<div class="font-medium text-white">Tempered Glass Pane</div>
+<div class="text-xs text-slate-500">Clear, 6mm thickness, Polished edges</div>
+</td>
+<td class="p-4 text-center text-slate-300">54m²</td>
+<td class="p-4 text-right text-slate-300 font-mono">$45.00</td>
+<td class="p-4 text-right text-white font-mono font-medium">$2,430.00</td>
+</tr>
+<tr class="hover:bg-slate-800/50 transition-colors group">
+<td class="p-4">
+<div class="font-medium text-white">Deadlock Mechanism Set</div>
+<div class="text-xs text-slate-500">Model X-200, Stainless Steel</div>
+</td>
+<td class="p-4 text-center text-slate-300">12</td>
+<td class="p-4 text-right text-slate-300 font-mono">$120.00</td>
+<td class="p-4 text-right text-white font-mono font-medium">$1,440.00</td>
+</tr>
+<tr class="hover:bg-slate-800/50 transition-colors group">
+<td class="p-4">
+<div class="font-medium text-white">Rubber Gasket Seal</div>
+<div class="text-xs text-slate-500">EPDM Weatherstrip</div>
+</td>
+<td class="p-4 text-center text-slate-300">120m</td>
+<td class="p-4 text-right text-slate-300 font-mono">$1.20</td>
+<td class="p-4 text-right text-white font-mono font-medium">$144.00</td>
+</tr>
+<tr class="hover:bg-slate-800/50 transition-colors group">
+<td class="p-4">
+<div class="font-medium text-white">Assembly Labor</div>
+<div class="text-xs text-slate-500">Workshop standard rate</div>
+</td>
+<td class="p-4 text-center text-slate-300">24h</td>
+<td class="p-4 text-right text-slate-300 font-mono">$65.00</td>
+<td class="p-4 text-right text-white font-mono font-medium">$1,560.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Summary Footer within Table Card -->
+<div class="bg-slate-800/50 p-6 border-t border-border-dark grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+<div class="text-xs text-slate-500 italic">
+                        * Prices are subject to market fluctuation. Valid for 14 days.
+                    </div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-slate-400 text-sm">
+<span>Subtotal</span>
+<span class="font-mono">$6,174.00</span>
+</div>
+<div class="flex justify-between text-slate-400 text-sm">
+<span>Tax (15%)</span>
+<span class="font-mono">$926.10</span>
+</div>
+<div class="h-px bg-border-dark my-1"></div>
+<div class="flex justify-between items-end">
+<span class="text-white font-bold text-lg">Total Estimate</span>
+<span class="text-primary font-bold text-3xl font-mono tracking-tight">$7,100.10</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<button class="bg-card-dark hover:bg-slate-700 border border-border-dark text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">history</span>
+<span class="font-medium text-sm">Save to History</span>
+</button>
+<button class="bg-card-dark hover:bg-slate-700 border border-border-dark text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 transition-all group">
+<span class="material-symbols-outlined text-2xl group-hover:text-accent-orange transition-colors">price_change</span>
+<span class="font-medium text-sm">Configure Prices</span>
+</button>
+<button class="bg-gradient-to-r from-primary to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white p-4 rounded-xl flex flex-col items-center justify-center gap-2 transition-all shadow-lg shadow-primary/30 group">
+<span class="material-symbols-outlined text-2xl">picture_as_pdf</span>
+<span class="font-bold text-sm">Generate PDF Quote</span>
+</button>
+</div>
+</section>
+</main>
+</body></html>

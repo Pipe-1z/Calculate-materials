@@ -1,0 +1,34 @@
+---
+// Header Component - Astro Component (sin interactividad)
+---
+
+<header class="w-full border-b border-border-dark bg-card-dark z-20 sticky top-0">
+  <div class="px-6 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="size-10 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-2xl">precision_manufacturing</span>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white">Wolf Quote System</h1>
+        <div class="text-xs text-slate-400 font-medium tracking-wide uppercase">Industrial Estimation Suite</div>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-8">
+      <a class="text-primary font-medium text-sm border-b-2 border-primary py-1" href="/">Dashboard</a>
+      <a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">History</a>
+      <a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">Material Prices</a>
+      <a class="text-slate-400 hover:text-white font-medium text-sm py-1 transition-colors" href="#">Settings</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <button class="relative p-2 text-slate-400 hover:text-white transition-colors">
+        <span class="material-symbols-outlined">notifications</span>
+        <span class="absolute top-1.5 right-1.5 size-2 bg-accent-orange rounded-full"></span>
+      </button>
+      <div 
+        class="h-10 w-10 rounded-full bg-slate-700 bg-cover bg-center border-2 border-border-dark" 
+        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuChb-fbZiBNoP2IzXf_nHd_abu_jSuc5O4R0WQMCfHMxGz3T5NBNA56VBehYVkZOn2UEfsdof62I19aWfqVcZCZKFRCtwN9P0b1mxP1C7XiTag1_NqOAeHICydhNpRolet-upwAOIxtN16BGJRQ4AVt1gVlcPCkaST1kfTPZKLDMIHhdLueu2HlmS7poT3dSgrVXnnPCcQrqosktC6TApls-ZLnQ0aylABq2_ybBp_DcmRkwANPsb9NjEWA01KpWBhKHCS8QEc_qd4')"
+      ></div>
+    </div>
+  </div>
+</header>
+
